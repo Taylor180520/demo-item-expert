@@ -1,65 +1,37 @@
 import React from 'react';
-import { Database, User, Building, MessageCircle, Bot } from 'lucide-react';
-import { KnowledgeType } from '../types';
+import { Bot } from 'lucide-react';
 
 interface SidebarProps {
-  activeKnowledgeType: KnowledgeType;
-  setActiveKnowledgeType: (type: KnowledgeType) => void;
-  activeTab: string;
-  setActiveTab: (tab: string) => void;
   isCollapsed?: boolean;
 }
 
 const Sidebar: React.FC<SidebarProps> = ({ 
-  activeKnowledgeType, 
-  setActiveKnowledgeType,
-  activeTab,
-  setActiveTab,
   isCollapsed = false
 }) => {
   return (
     <div className={`${isCollapsed ? 'w-16' : 'w-64'} bg-primary-color border-r border-gray-800 ${isCollapsed ? 'p-2' : 'p-5'} flex flex-col transition-all duration-300`}>
       <div className="mb-6">
-        {/* Main Navigation */}
-        <button 
-          onClick={() => setActiveTab('dialogues')}
-          className={`w-full flex items-center ${isCollapsed ? 'p-2 justify-center' : 'p-3'} rounded-md mb-2 transition-colors ${
-            activeTab === 'dialogues' 
-              ? 'bg-purple-900 text-white'
-              : 'text-gray-300 hover:bg-gray-800'
-          }`}
-          title={isCollapsed ? 'Dialogues' : ''}
+        {/* Main Navigation - Only Dialogues */}
+        <div 
+          className={`w-full flex items-center ${isCollapsed ? 'p-2 justify-center' : 'p-3'} rounded-md mb-2 bg-purple-900 text-white`}
+          title={isCollapsed ? 'Expert Dialogues' : ''}
         >
           <Bot size={18} className={isCollapsed ? '' : 'mr-3'} />
-          {!isCollapsed && <span>Dialogues</span>}
-        </button>
-        
-        <button 
-          onClick={() => setActiveTab('personal')}
-          className={`w-full flex items-center ${isCollapsed ? 'p-2 justify-center' : 'p-3'} rounded-md mb-2 transition-colors ${
-            activeTab === 'personal' 
-              ? 'bg-purple-900 text-white'
-              : 'text-gray-300 hover:bg-gray-800'
-          }`}
-          title={isCollapsed ? 'Personal KB' : ''}
-        >
-          <User size={18} className={isCollapsed ? '' : 'mr-3'} />
-          {!isCollapsed && <span>Personal KB</span>}
-        </button>
-        
-        <button 
-          onClick={() => setActiveTab('enterprise')}
-          className={`w-full flex items-center ${isCollapsed ? 'p-2 justify-center' : 'p-3'} rounded-md mb-2 transition-colors ${
-            activeTab === 'enterprise' 
-              ? 'bg-purple-900 text-white'
-              : 'text-gray-300 hover:bg-gray-800'
-          }`}
-          title={isCollapsed ? 'Enterprise Knowledge' : ''}
-        >
-          <Building size={18} className={isCollapsed ? '' : 'mr-3'} />
-          {!isCollapsed && <span>Enterprise Knowledge</span>}
-        </button>
+          {!isCollapsed && <span>Expert Dialogues</span>}
+        </div>
       </div>
+      
+      {/* Optional: Add some helpful info when not collapsed */}
+      {!isCollapsed && (
+        <div className="flex-1 flex flex-col justify-end">
+          <div className="bg-gray-800/30 rounded-lg p-4 border border-gray-700/50">
+            <h3 className="text-white font-medium mb-2">💡 提示</h3>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              与专业顾问进行对话，获得专业的建议和解决方案。
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

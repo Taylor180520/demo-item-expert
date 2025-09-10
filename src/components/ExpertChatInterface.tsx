@@ -347,11 +347,11 @@ const ExpertChatInterface: React.FC<ExpertChatInterfaceProps> = ({ setIsSidebarC
       ];
 
   return (
-    <div className="flex-1 bg-gray-900 flex">
+    <div className="flex-1 bg-gray-900 flex h-screen">
       {/* Left Panel - Expert Portrait */}
       {showNotesModal ? (
         /* Notes Panel */
-        <div className="w-2/5 bg-gray-800 flex flex-col">
+        <div className="w-2/5 bg-gray-800 flex flex-col h-full">
           {/* Notes Header */}
           <div className="p-6 border-b border-gray-700 flex items-center justify-between">
             <div className="flex items-center space-x-3">
@@ -470,7 +470,7 @@ const ExpertChatInterface: React.FC<ExpertChatInterfaceProps> = ({ setIsSidebarC
       ) : (
         /* Expert Portrait Panel */
         <div 
-          className="w-2/5 relative overflow-hidden"
+          className="w-2/5 relative overflow-hidden h-full"
           style={{
             backgroundImage: `url(${expert.cardImageUrl})`,
             backgroundSize: 'cover',
@@ -534,9 +534,9 @@ const ExpertChatInterface: React.FC<ExpertChatInterfaceProps> = ({ setIsSidebarC
       )}
 
       {/* Right Panel - Chat Interface */}
-      <div className="w-3/5 bg-gray-800 flex flex-col">
+      <div className="w-3/5 bg-gray-800 flex flex-col h-full">
         {/* Chat Messages */}
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto min-h-0">
           <div className="p-6 space-y-6">
             {messages.map((message, index) => (
               <div key={index} className="space-y-2">
