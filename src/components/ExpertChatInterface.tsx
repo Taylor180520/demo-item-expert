@@ -1,10 +1,10 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { 
-  ArrowLeft, Send, Mic, MicOff, Volume2, VolumeX, X,
-  Search, Globe, FileText, Lightbulb, Truck, Warehouse, Plus,
-  Bot, User, Zap, MoreHorizontal, Linkedin, Youtube, Paperclip,
-  ThumbsUp, ThumbsDown, StickyNote, Copy, BookOpen
+  ArrowLeft, Send, Mic, MicOff, X,
+  Globe, Truck, Warehouse, Plus,
+  Zap, MoreHorizontal, Paperclip,
+  ThumbsUp, ThumbsDown, Copy, BookOpen
 } from 'lucide-react';
 
 interface ExpertChatInterfaceProps {
@@ -173,28 +173,19 @@ const ExpertChatInterface: React.FC<ExpertChatInterfaceProps> = ({ setIsSidebarC
     }, isDeepResearchActive ? 3000 : 1500);
   };
 
-  const getDeepResearchResponse = (question: string, expertId: string): string => {
+  const getDeepResearchResponse = (_question: string, expertId: string): string => {
     const warehouseDeepResponse = "I've conducted a comprehensive deep research analysis on your warehouse optimization question. Based on the latest industry data from 2024 and best practices from leading logistics companies:\n\n**Current Industry Trends:**\n- Automation adoption has increased by 35% in warehouse operations\n- AI-driven demand forecasting is reducing inventory costs by 20-30%\n- Sustainable warehouse practices are becoming mandatory\n\n**Strategic Recommendations:**\n1. Implement predictive analytics for demand planning\n2. Consider robotic process automation for repetitive tasks\n3. Develop partnerships with green logistics providers\n\n**ROI Projections:**\nBased on similar implementations, you can expect 15-25% operational cost reduction within 12-18 months.";
     
     const transportationDeepResponse = "I've conducted an extensive deep research analysis on your transportation question. Here's my comprehensive assessment based on current market data:\n\n**Market Intelligence:**\n- Transportation costs have increased by 12% due to fuel price volatility\n- Digital freight platforms are reducing booking time by 60%\n- Sustainable transportation mandates are reshaping carrier selection\n\n**Strategic Insights:**\n1. Multi-modal transportation reduces costs by 18-25%\n2. Real-time visibility platforms improve delivery performance by 30%\n3. Carbon-neutral shipping options are becoming competitive\n\n**Implementation Roadmap:**\nPhased approach over 6-12 months with expected 20-30% cost optimization.";
     
     return expertId === 'warehouse-consultant' ? warehouseDeepResponse : transportationDeepResponse;
   };
-  const getExpertResponse = (question: string, expertId: string): string => {
-    const warehouseResponses = [
-      "Based on my experience in warehouse optimization, I recommend implementing a zone-based picking strategy combined with batch picking for similar orders. This can reduce travel time by up to 40%. Additionally, consider implementing a Warehouse Management System (WMS) with real-time inventory tracking to minimize search time.",
-      "For inventory management, I suggest adopting an ABC analysis approach where you categorize items by their turnover rate. High-turnover items (A-category) should be placed in easily accessible locations, while slower-moving items can be stored in higher or more distant areas. This strategic placement can significantly improve picking efficiency.",
-      "Warehouse layout optimization should follow the principle of minimizing material handling. I recommend a U-shaped flow pattern with receiving and shipping at opposite ends, and implementing cross-docking areas for fast-moving items. Consider vertical space utilization with mezzanine levels for lighter items."
-    ];
+  const getExpertResponse = (_question: string, expertId: string): string => {
+    const sarahChenResponse = "Got it! For a cold chain warehouse, the most important thing is temperature control. You need to make sure the temperature system is really precise, especially for products like pharmaceuticals or food that can be easily impacted by even small temperature changes. I'd suggest dividing your warehouse into different temperature zones—like ambient, refrigerated, and frozen. Each zone should be clearly separated to prevent any temperature bleed between them.\n\nWhen it comes to storage systems, it's essential to think about automation. For example, using automated stackers or shelving systems can help you save space and reduce the need for people to go into the colder zones, which helps both with energy efficiency and keeping things safe. Adding smart monitoring systems to track temperatures in real-time would be a great move too, just to keep everything in check.\n\nAnd for the layout of the passageways, try to keep it simple and efficient. You want to minimize the amount of time products are exposed during handling. Also, make sure you've got dedicated cold chain logistics paths to ensure goods stay at the right temperature throughout the entire journey.\n\nIn short, focus on temperature control, optimizing your space layout, and integrating some automation. Once you start with these, you can refine things as you go, but it'll definitely set you up for a more efficient system.";
 
-    const transportationResponses = [
-      "When facing sea freight delays, I recommend activating your contingency transportation plan. Consider switching to air freight for critical items, while negotiating with alternative carriers for less urgent shipments. Implement a multi-modal approach combining rail and truck transport as intermediate solutions.",
-      "For cost-effective transportation, analyze your shipment patterns and consolidate loads whenever possible. Consider implementing a hub-and-spoke model for regional distribution, and evaluate partnerships with third-party logistics providers for better rate negotiations and capacity flexibility.",
-      "Route optimization requires analyzing delivery density, time windows, and vehicle capacity constraints. I recommend using advanced routing software that considers real-time traffic data and implementing dynamic routing based on daily order patterns. This can reduce transportation costs by 15-25%."
-    ];
+    const michaelRodriguezResponse = "Ah, transportation is a big piece of the puzzle, but it's also where you can really make a difference in efficiency. The first thing to focus on is route planning. You'll want to make sure your routes are optimized for both time and cost. Think about things like traffic patterns, road conditions, and even weather. Using a transportation management system (TMS) can really help with this. It'll give you real-time data to adjust routes dynamically based on any unexpected delays or issues.\n\nAnother important aspect is vehicle capacity. You want to make sure your vehicles are fully loaded without overloading them. Underutilized vehicles are an easy way to waste resources. Consider using dynamic load optimization software to maximize the space in your trucks. This can cut down on the number of trips needed, reducing fuel consumption and the overall environmental impact.\n\nWhen it comes to tracking and monitoring, GPS and real-time tracking are key. Not only does it give you visibility into where your shipments are, but it also allows you to communicate updates with your customers in real-time. That transparency helps build trust and keeps everything moving smoothly.\n\nAnd finally, don't forget about driver management. Ensuring that drivers are well-trained, and that they have the proper tools and incentives to drive safely and efficiently, is vital. A well-organized driver schedule that accounts for rest periods, shifts, and optimal working hours can also improve both safety and productivity.\n\nSo, in short, focus on optimizing your routes, maximizing vehicle capacity, using real-time tracking, and managing your drivers well. By balancing these aspects, you can really streamline your transportation operations and make them more cost-effective.";
 
-    const responses = expertId === 'warehouse-consultant' ? warehouseResponses : transportationResponses;
-    return responses[Math.floor(Math.random() * responses.length)];
+    return expertId === 'warehouse-consultant' ? sarahChenResponse : michaelRodriguezResponse;
   };
 
   const handleLike = (messageIndex: number) => {
@@ -836,11 +827,6 @@ const ExpertChatInterface: React.FC<ExpertChatInterfaceProps> = ({ setIsSidebarC
       </div>
     </div>
   );
-};
-
-const toggleAudioPlayback = (messageIndex: number) => {
-  // Audio playback functionality would be implemented here
-  console.log('Toggle audio for message:', messageIndex);
 };
 
 export default ExpertChatInterface;
